@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bun venit! | ආයුබෝවන්! | Learn Romanian for Sri Lankans</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Sinhala -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Sinhala"', 'sans-serif'],
+                        sinhala: ['"Noto Sans Sinhala"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                        },
+                        roBlue: '#002B7F',
+                        roYellow: '#FCD116',
+                        roRed: '#CE1126',
+                        slMaroon: '#8D153A',
+                        slOrange: '#EB7400',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+            background-color: #fafaf9;
+            color: #1c1917;
+        }
+        .sinhala-text {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            line-height: 1.6;
+        }
+        /* Smooth Card Flip Animation for Flashcards */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        /* Custom Scrollbar for horizontal category tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Subtle gradient accent border */
+        .cultural-bar {
+            background: linear-gradient(90deg, #002B7F 0%, #FCD116 25%, #CE1126 50%, #EB7400 75%, #8D153A 100%);
+        }
+        @keyframes pulse-soft {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .speaking {
+            animation: pulse-soft 0.8s infinite;
+            background-color: #fef3c7 !important;
+            border-color: #f59e0b !important;
+            color: #b45309 !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Top Cultural Accent Strip -->
+    <div class="h-1.5 w-full cultural-bar"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200/80 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 flex items-center justify-center text-white font-bold text-lg shadow-sm group-hover:shadow transition">
+                    RO
+                </div>
+                <div class="leading-tight">
+                    <span class="font-extrabold text-stone-900 tracking-tight text-lg block">RoLanka</span>
+                    <span class="text-[11px] font-medium text-stone-500 block -mt-0.5 sinhala-text">රෝමේනියානු භාෂාව</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav class="hidden md:flex items-center gap-1 bg-stone-100 p-1 rounded-xl">
+                <button onclick="switchSection('phrasebook')" id="nav-phrasebook" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-stone-900 shadow-sm">
+                    Phrasebook
+                </button>
+                <button onclick="switchSection('practice')" id="nav-practice" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-stone-600 hover:text-stone-900">
+                    Flashcards & Quiz
+                </button>
+                <button onclick="switchSection('tips')" id="nav-tips" class="px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-stone-600 hover:text-stone-900">
+                    Grammar & Tips
+                </button>
+            </nav>
+
+            <!-- Quick Score Badge -->
+            <div class="flex items-center gap-2 bg-amber-50 border border-amber-200/80 px-3 py-1.5 rounded-full">
+                <svg class="w-4 h-4 text-amber-600" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                </svg>
+                <span class="text-xs font-bold text-amber-900"><span id="header-score">0</span> pts</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Bottom-ish Sub-Nav -->
+    <div class="md:hidden bg-white border-b border-stone-200 px-4 py-2 flex justify-center gap-2 sticky top-16 z-30">
+        <button onclick="switchSection('phrasebook')" id="mnav-phrasebook" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 transition">
+            Phrases
+        </button>
+        <button onclick="switchSection('practice')" id="mnav-practice" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold text-stone-600 bg-stone-50 transition">
+            Quiz / Cards
+        </button>
+        <button onclick="switchSection('tips')" id="mnav-tips" class="flex-1 py-1.5 px-2 rounded-lg text-xs font-bold text-stone-600 bg-stone-50 transition">
+            Tips
+        </button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-amber-50 via-orange-50/60 to-rose-50/50 border-b border-stone-200/60">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+                <div class="max-w-3xl">
+                    <!-- Flags Pill -->
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-amber-200 shadow-xs text-xs font-semibold text-stone-700 mb-5">
+                        <span class="text-sm">🇷🇴</span>
+                        <span>România</span>
+                        <span class="text-amber-500">↔</span>
+                        <span class="text-sm">🇱🇰</span>
+                        <span>Sri Lanka</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-stone-900 tracking-tight leading-tight">
+                        Bun venit! <span class="text-amber-600">/</span>
+                        <span class="sinhala-text font-bold text-rose-800 block sm:inline mt-1 sm:mt-0">ආයුබෝවන්!</span>
+                        <span class="text-amber-600 hidden sm:inline">/</span>
+                        <span class="block sm:inline text-stone-700 font-bold text-2xl sm:text-4xl mt-1 sm:mt-0">Welcome!</span>
+                    </h1>
+                    
+                    <p class="mt-4 text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl">
+                        Learn practical, everyday Romanian quickly with <strong class="text-stone-800">Sinhala (සිංහල)</strong>, <strong class="text-stone-800">romanized pronunciation</strong>, and <strong class="text-stone-800">English</strong>. Tap any speaker button to hear natural Romanian pronunciation.
+                    </p>
+                    <p class="mt-2 text-sm text-stone-500 sinhala-text">
+                        රෝමේනියාවේ ජීවත්වන ශ්‍රී ලාංකිකයන්ට රෝමේනියානු භාෂාව පහසුවෙන් සහ ඉක්මනින් ඉගෙන ගැනීමට නිර්මාණය කර ඇත.
+                    </p>
+
+                    <!-- Search Bar -->
+                    <div class="mt-7 relative max-w-xl">
+                        <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                            <svg class="w-5 h-5 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                            </svg>
+                        </div>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            placeholder="Search Romanian, Sinhala, or English... (e.g., Mulțumesc, ස්තූතියි, doctor)"
+                            class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white border border-stone-200 shadow-sm text-sm sm:text-base text-stone-800 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-amber-500/40 focus:border-amber-500 transition"
+                        >
+                        <button id="clear-search" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-stone-400 hover:text-stone-600">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast notification for Audio fallback / Feedback -->
+        <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+            <div class="bg-stone-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 max-w-xs">
+                <svg class="w-4 h-4 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                <span id="toast-message">Playing audio...</span>
+            </div>
+        </div>
+
+        <!-- SECTION 1: PHRASEBOOK -->
+        <section id="section-phrasebook" class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+            <!-- Category Tabs -->
+            <div class="flex items-center justify-between gap-4 mb-6">
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Results Count -->
+            <div class="flex items-center justify-between mb-4">
+                <h2 id="active-category-title" class="text-xl font-bold text-stone-800">All Essential Phrases</h2>
+                <span id="phrase-count" class="text-xs font-semibold text-stone-500 bg-stone-200/70 px-2.5 py-1 rounded-full">0 phrases</span>
+            </div>
+
+            <!-- Phrases Grid -->
+            <div id="phrases-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                <!-- Phrase cards rendered dynamically -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-stone-300">
+                <div class="text-4xl mb-3">🔍</div>
+                <h3 class="text-lg font-bold text-stone-800">No phrases found</h3>
+                <p class="text-sm text-stone-500 mt-1">Try searching for another word or clear your search filter.</p>
+                <button onclick="clearSearch()" class="mt-4 px-4 py-2 bg-amber-600 text-white text-sm font-semibold rounded-xl hover:bg-amber-700 transition">
+                    Show all phrases
+                </button>
+            </div>
+        </section>
+
+        <!-- SECTION 2: FLASHCARDS & QUIZ -->
+        <section id="section-practice" class="hidden max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">Practice & Test Yourself</h2>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base">Flip flashcards to memorize or take a quick quiz to earn points!</p>
+                
+                <!-- Mode Switcher -->
+                <div class="inline-flex bg-stone-200/80 p-1 rounded-xl mt-5">
+                    <button onclick="switchPracticeMode('flashcards')" id="btn-mode-flashcards" class="px-5 py-2 rounded-lg text-sm font-bold bg-white text-stone-900 shadow-sm transition">
+                        🃏 Flashcards
+                    </button>
+                    <button onclick="switchPracticeMode('quiz')" id="btn-mode-quiz" class="px-5 py-2 rounded-lg text-sm font-bold text-stone-600 hover:text-stone-900 transition">
+                        🎯 Quick Quiz
+                    </button>
+                </div>
+            </div>
+
+            <!-- Flashcard View -->
+            <div id="practice-flashcards" class="max-w-lg mx-auto">
+                <div class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer" onclick="flipCard()">
+                    <div id="flashcard-inner" class="relative w-full h-full transform-style-3d">
+                        <!-- Front (Romanian) -->
+                        <div class="backface-hidden absolute inset-0 bg-white rounded-3xl border-2 border-amber-200 shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                            <span id="fc-category" class="text-[11px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-3 py-1 rounded-full mb-4">Category</span>
+                            <h3 id="fc-romanian" class="text-3xl sm:text-4xl font-extrabold text-stone-900 mb-2">Bună ziua</h3>
+                            <p id="fc-phonetic" class="text-sm font-medium text-amber-700 bg-amber-50 px-3 py-1 rounded-lg mb-5">/BOO-nuh ZEE-wah/</p>
+                            
+                            <button onclick="event.stopPropagation(); speakCurrentFlashcard()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-stone-100 hover:bg-amber-100 text-stone-700 hover:text-amber-800 text-sm font-semibold transition border border-stone-200">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                                </svg>
+                                Listen
+                            </button>
+                            <span class="text-xs text-stone-400 mt-5">Tap card to reveal Sinhala & English</span>
+                        </div>
+
+                        <!-- Back (Sinhala + English) -->
+                        <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gradient-to-br from-rose-900 to-amber-900 text-white rounded-3xl shadow-md p-6 sm:p-8 flex flex-col items-center justify-center text-center">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-200 mb-3">Meaning</span>
+                            <h3 id="fc-sinhala" class="text-2xl sm:text-3xl font-bold sinhala-text mb-1">සුබ දවසක්</h3>
+                            <p id="fc-romanized" class="text-sm text-amber-200/90 font-medium mb-5">(Suba dawasak)</p>
+                            <div class="w-12 h-0.5 bg-white/20 rounded-full mb-5"></div>
+                            <p id="fc-english" class="text-xl font-bold text-white">Good day / Hello</p>
+                            <span class="text-xs text-white/60 mt-6">Tap card to flip back</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flashcard Controls -->
+                <div class="flex items-center justify-between mt-6 gap-4">
+                    <button onclick="prevFlashcard()" class="flex-1 py-3 px-4 rounded-xl bg-white border border-stone-200 text-stone-700 font-bold text-sm hover:bg-stone-50 shadow-xs transition">
+                        ← Previous
+                    </button>
+                    <span id="fc-counter" class="text-sm font-bold text-stone-500 min-w-[60px] text-center">1 / 25</span>
+                    <button onclick="nextFlashcard()" class="flex-1 py-3 px-4 rounded-xl bg-amber-600 text-white font-bold text-sm hover:bg-amber-700 shadow-xs transition">
+                        Next →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="practice-quiz" class="hidden max-w-xl mx-auto">
+                <div class="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8">
+                    <!-- Score Bar -->
+                    <div class="flex items-center justify-between mb-6 pb-4 border-b border-stone-100">
+                        <div>
+                            <span class="text-xs font-bold text-stone-400 uppercase tracking-wider">Question</span>
+                            <div class="text-lg font-extrabold text-stone-800"><span id="quiz-q-num">1</span></div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs font-bold text-stone-400 uppercase tracking-wider">Streak</span>
+                            <div class="text-lg font-extrabold text-amber-600">🔥 <span id="quiz-streak">0</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Question -->
+                    <div class="text-center mb-7">
+                        <p class="text-sm text-stone-500 mb-2">What does this Romanian phrase mean?</p>
+                        <h3 id="quiz-prompt" class="text-3xl font-extrabold text-stone-900 mb-3">Mulțumesc</h3>
+                        <button onclick="speakQuizWord()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200 hover:bg-amber-100 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                            </svg>
+                            Hear Pronunciation
+                        </button>
+                    </div>
+
+                    <!-- Options -->
+                    <div id="quiz-options" class="grid grid-cols-1 gap-3">
+                        <!-- Rendered dynamically -->
+                    </div>
+
+                    <!-- Feedback & Next -->
+                    <div id="quiz-feedback" class="hidden mt-6 p-4 rounded-2xl text-center">
+                        <p id="quiz-feedback-text" class="font-bold text-sm mb-3"></p>
+                        <button onclick="nextQuizQuestion()" class="px-6 py-2.5 bg-stone-900 text-white rounded-xl text-sm font-bold hover:bg-stone-800 transition">
+                            Next Question →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: DAILY TIPS & GRAMMAR SHORTCUTS -->
+        <section id="section-tips" class="hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+            <div class="mb-8">
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">Daily Tips & Grammar Shortcuts</h2>
+                <p class="text-stone-600 mt-1">Special notes for Sinhala speakers learning Romanian sounds and politeness.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Tip 1: Special Romanian Letters -->
+                <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold text-xl mb-4">
+                        Ăă
+                    </div>
+                    <h3 class="text-lg font-bold text-stone-900 mb-2">Special Romanian Letters (විශේෂ අකුරු)</h3>
+                    <p class="text-sm text-stone-600 mb-4 sinhala-text">
+                        රෝමේනියානු භාෂාවේ ඉංග්‍රීසි හෝඩියේ නැති විශේෂ අකුරු 5ක් ඇත. ඒවා උච්චාරණය කරන ආකාරය:
+                    </p>
+                    <div class="space-y-3">
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-stone-50 border border-stone-100">
+                            <span class="font-extrabold text-lg text-amber-700 w-10 text-center">ă</span>
+                            <div class="text-sm">
+                                <span class="font-bold text-stone-800">Like "a" in "about"</span>
+                                <p class="text-stone-500 sinhala-text text-xs mt-0.5">සිංහල "අ" ශබ්දයට සමානයි. (Example: <em>casă</em> = කාස)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-stone-50 border border-stone-100">
+                            <span class="font-extrabold text-lg text-amber-700 w-10 text-center">â / î</span>
+                            <div class="text-sm">
+                                <span class="font-bold text-stone-800">Deep "uh/ee" sound</span>
+                                <p class="text-stone-500 sinhala-text text-xs mt-0.5">උගුරෙන් පිටවන ගැඹුරු ශබ්දයකි. (Example: <em>România</em>)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-stone-50 border border-stone-100">
+                            <span class="font-extrabold text-lg text-amber-700 w-10 text-center">ș</span>
+                            <div class="text-sm">
+                                <span class="font-bold text-stone-800">Like "sh" in "shoe"</span>
+                                <p class="text-stone-500 sinhala-text text-xs mt-0.5">සිංහල "ශ" ශබ්දය. (Example: <em>șapte</em> = ෂප්තෙ / 7)</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-stone-50 border border-stone-100">
+                            <span class="font-extrabold text-lg text-amber-700 w-10 text-center">ț</span>
+                            <div class="text-sm">
+                                <span class="font-bold text-stone-800">Like "ts" in "cats"</span>
+                                <p class="text-stone-500 sinhala-text text-xs mt-0.5">"ට්ස්" ශබ්දය. (Example: <em>mulțumesc</em> = මුල්ට්සුමෙස්ක්)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tip 2: Politeness (Dumneavoastră vs Tu) -->
+                <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm">
+                    <div class="w-11 h-11 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold text-xl mb-4">
+                        🤝
+                    </div>
+                    <h3 class="text-lg font-bold text-stone-900 mb-2">Respect & Politeness: "Dumneavoastră" vs "Tu"</h3>
+                    <p class="text-sm text-stone-600 mb-4 sinhala-text">
+                        සිංහල භාෂාවේ "ඔබතුමා / ඔබ" සහ "ඔයා" ලෙස වෙනස් වනවා මෙන්ම රෝමේනියානු භාෂාවේද ගෞරවනීය ආමන්ත්‍රණය ඉතා වැදගත් වේ.
+                    </p>
+                    <div class="space-y-3">
+                        <div class="p-4 rounded-xl bg-rose-50/70 border border-rose-100">
+                            <div class="font-bold text-rose-900 text-base">Dumneavoastră (Formal / ගෞරවනීය)</div>
+                            <p class="text-sm text-stone-700 mt-1">Use with bosses, doctors, police, elders, and strangers.</p>
+                            <p class="text-xs text-stone-500 mt-1 sinhala-text">ප්‍රධානීන්, වෛද්‍යවරුන්, වැඩිහිටියන් සහ නාඳුනන අය සමඟ භාවිතා කරන්න.</p>
+                        </div>
+                        <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                            <div class="font-bold text-emerald-900 text-base">Tu (Informal / මිත්‍රශීලී)</div>
+                            <p class="text-sm text-stone-700 mt-1">Use with friends, coworkers your age, and children.</p>
+                            <p class="text-xs text-stone-500 mt-1 sinhala-text">මිතුරන්, සම වයසේ සේවකයින් සහ දරුවන් සමඟ භාවිතා කරන්න.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tip 3: Essential Everyday Words -->
+                <div class="bg-white rounded-3xl border border-stone-200 p-6 shadow-sm md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-lg">
+                            1-10
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-stone-900">Quick Numbers (ඉලක්කම් 1 - 10)</h3>
+                            <p class="text-xs text-stone-500">Tap any number to hear it spoken in Romanian</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3" id="numbers-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-8 mt-12 border-t border-stone-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold text-white tracking-tight">RoLanka</span>
+                <span>•</span>
+                <span class="sinhala-text text-stone-300">ඔබට ජය වේවා! (Succes!)</span>
+            </div>
+            <p class="text-xs text-stone-500 text-center sm:text-right">
+                Audio uses your browser's built-in Romanian Text-to-Speech (ro-RO).
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // --- PHRASEBOOK DATABASE ---
+        const categories = [
+            { id: 'all', label: 'All Phrases', si: 'සියල්ල', icon: '✨' },
+            { id: 'greetings', label: 'Greetings & Basics', si: 'ආචාර', icon: '👋' },
+            { id: 'work', label: 'At Work', si: 'රැකියාවේදී', icon: '💼' },
+            { id: 'shopping', label: 'Shopping & Food', si: 'වෙළඳසැලේදී', icon: '🛒' },
+            { id: 'transport', label: 'Transport & Directions', si: 'ගමනාගමනය', icon: '🚌' },
+            { id: 'emergency', label: 'Emergencies & Health', si: 'හදිසි අවස්ථා', icon: '🚑' }
+        ];
+
+        const phrases = [
+            // Greetings & Basics
+            {
+                id: 1, category: 'greetings',
+                ro: 'Bună ziua',
+                phonetic: 'BOO-nuh ZEE-wah',
+                si: 'සුබ දවසක් / ආයුබෝවන්',
+                siRom: 'Suba dawasak / Ayubowan',
+                en: 'Good day / Hello (Formal)'
+            },
+            {
+                id: 2, category: 'greetings',
+                ro: 'Salut!',
+                phonetic: 'sah-LOOT',
+                si: 'හලෝ / කොහොමද?',
+                siRom: 'Hello / Kohomada?',
+                en: 'Hi! (Informal / Friends)'
+            },
+            {
+                id: 3, category: 'greetings',
+                ro: 'Mulțumesc mult',
+                phonetic: 'mool-tsoo-MESK moolt',
+                si: 'බොහොම ස්තූතියි',
+                siRom: 'Bohoma sthuthie',
+                en: 'Thank you very much'
+            },
+            {
+                id: 4, category: 'greetings',
+                ro: 'Vă rog',
+                phonetic: 'vuh rohg',
+                si: 'කරුණාකර',
+                siRom: 'Karunakara',
+                en: 'Please (Formal)'
+            },
+            {
+                id: 5, category: 'greetings',
+                ro: 'Mă scuzați',
+                phonetic: 'muh skoo-ZAHTZ',
+                si: 'සමාවෙන්න',
+                siRom: 'Samawenna',
+                en: 'Excuse me / I am sorry'
+            },
+            {
+                id: 6, category: 'greetings',
+                ro: 'Vorbiți engleză?',
+                phonetic: 'vor-BEETZ en-GLEH-zuh',
+                si: 'ඔබ ඉංග්‍රීසි කතා කරනවාද?',
+                siRom: 'Oba ingrisi katha karanawada?',
+                en: 'Do you speak English?'
+            },
+            {
+                id: 7, category: 'greetings',
+                ro: 'Nu înțeleg',
+                phonetic: 'noo oon-tseh-LEG',
+                si: 'මට තේරෙන්නේ නැහැ',
+                siRom: 'Mata therenne naha',
+                en: 'I do not understand'
+            },
+            // At Work
+            {
+                id: 8, category: 'work',
+                ro: 'Sunt la muncă',
+                phonetic: 'soont lah MOON-kuh',
+                si: 'මම වැඩේ ඉන්නේ',
+                siRom: 'Mama wade inne',
+                en: 'I am at work'
+            },
+            {
+                id: 9, category: 'work',
+                ro: 'Ce trebuie să fac?',
+                phonetic: 'cheh TREH-boo-yeh suh fahk',
+                si: 'මම මොනවද කරන්න ඕනේ?',
+                siRom: 'Mama monawada karanna one?',
+                en: 'What do I need to do?'
+            },
+            {
+                id: 10, category: 'work',
+                ro: 'Am terminat',
+                phonetic: 'ahm tehr-mee-NAHT',
+                si: 'මම ඉවර කළා',
+                siRom: 'Mama iwara kala',
+                en: 'I have finished'
+            },
+            {
+                id: 11, category: 'work',
+                ro: 'Pauză de masă',
+                phonetic: 'POW-zuh deh MAH-suh',
+                si: 'කෑම විවේකය',
+                siRom: 'Kaama wiwekaya',
+                en: 'Lunch break'
+            },
+            {
+                id: 12, category: 'work',
+                ro: 'Mă puteți ajuta?',
+                phonetic: 'muh poo-TETZ ah-zhoo-TAH',
+                si: 'ඔබට මට උදව් කළ හැකිද?',
+                siRom: 'Obata mata udaw kala hakida?',
+                en: 'Can you help me?'
+            },
+            // Shopping & Food
+            {
+                id: 13, category: 'shopping',
+                ro: 'Cât costă?',
+                phonetic: 'kuht KOHS-tuh',
+                si: 'මේක කීයද?',
+                siRom: 'Meka keeyada?',
+                en: 'How much does it cost?'
+            },
+            {
+                id: 14, category: 'shopping',
+                ro: 'Plătesc cu cardul',
+                phonetic: 'pluh-TESK koo KAR-dool',
+                si: 'මම කාඩ් එකෙන් ගෙවන්නම්',
+                siRom: 'Mama card eken gewannam',
+                en: 'I will pay by card'
+            },
+            {
+                id: 15, category: 'shopping',
+                ro: 'Doresc o pungă',
+                phonetic: 'doh-RESK oh POON-guh',
+                si: 'මට බෑග් එකක් ඕනේ',
+                siRom: 'Mata bag ekak one',
+                en: 'I would like a bag'
+            },
+            {
+                id: 16, category: 'shopping',
+                ro: 'Apă plată, vă rog',
+                phonetic: 'AH-puh PLAH-tuh vuh rohg',
+                si: 'කරුණාකර සාමාන්‍ය වතුර බෝතලයක්',
+                siRom: 'Karunakara samanya wathura bothalayak',
+                en: 'Still water, please'
+            },
+            {
+                id: 17, category: 'shopping',
+                ro: 'Nu mănânc carne de porc',
+                phonetic: 'noo muh-NUHNK KAR-neh deh pork',
+                si: 'මම ඌරු මස් කන්නේ නැහැ',
+                siRom: 'Mama ooru mas kanne naha',
+                en: 'I do not eat pork'
+            },
+            // Transport & Directions
+            {
+                id: 18, category: 'transport',
+                ro: 'Unde este stația de autobuz?',
+                phonetic: 'OON-deh YES-teh STAH-tzee-ah deh ow-toh-BOOZ',
+                si: 'බස් නැවතුම කොහෙද?',
+                siRom: 'Bus nawathuma koheda?',
+                en: 'Where is the bus stop?'
+            },
+            {
+                id: 19, category: 'transport',
+                ro: 'Un bilet, vă rog',
+                phonetic: 'oon bee-LET vuh rohg',
+                si: 'කරුණාකර ටිකට් එකක්',
+                siRom: 'Karunakara ticket ekak',
+                en: 'One ticket, please'
+            },
+            {
+                id: 20, category: 'transport',
+                ro: 'La dreapta / La stânga',
+                phonetic: 'lah DREH-ahp-tah / lah STUHN-gah',
+                si: 'දකුණට / වමට',
+                siRom: 'Dakunata / Wamata',
+                en: 'To the right / To the left'
+            },
+            {
+                id: 21, category: 'transport',
+                ro: 'Mergeți înainte',
+                phonetic: 'MEHR-jetz oon-ah-EEN-teh',
+                si: 'කෙළින්ම ඉදිරියට යන්න',
+                siRom: 'Kelinma idiriyata yanna',
+                en: 'Go straight ahead'
+            },
+            // Emergencies & Health
+            {
+                id: 22, category: 'emergency',
+                ro: 'Ajutor!',
+                phonetic: 'ah-zhoo-TOHR',
+                si: 'උදව් කරන්න!',
+                siRom: 'Udaw karanna!',
+                en: 'Help!'
+            },
+            {
+                id: 23, category: 'emergency',
+                ro: 'Am nevoie de un doctor',
+                phonetic: 'ahm neh-VOY-eh deh oon DOK-tor',
+                si: 'මට වෛද්‍යවරයෙක් ඕනේ',
+                siRom: 'Mata waidyawarayek one',
+                en: 'I need a doctor'
+            },
+            {
+                id: 24, category: 'emergency',
+                ro: 'Nu mă simt bine',
+                phonetic: 'noo muh seemt BEE-neh',
+                si: 'මට සනීප නැහැ',
+                siRom: 'Mata saneepa naha',
+                en: 'I do not feel well'
+            },
+            {
+                id: 25, category: 'emergency',
+                ro: 'Sunați la 112',
+                phonetic: 'soo-NAHTZ lah oo-noo oo-noo doy',
+                si: '112 ට කෝල් කරන්න',
+                siRom: '112 ta call karanna',
+                en: 'Call 112 (Emergency in Romania)'
+            }
+        ];
+
+        const numbers = [
+            { n: 1, ro: 'Unu', si: 'එක' },
+            { n: 2, ro: 'Doi', si: 'දෙක' },
+            { n: 3, ro: 'Trei', si: 'තුන' },
+            { n: 4, ro: 'Patru', si: 'හතර' },
+            { n: 5, ro: 'Cinci', si: 'පහ' },
+            { n: 6, ro: 'Șase', si: 'හය' },
+            { n: 7, ro: 'Șapte', si: 'හත' },
+            { n: 8, ro: 'Opt', si: 'අට' },
+            { n: 9, ro: 'Nouă', si: 'නවය' },
+            { n: 10, ro: 'Zece', si: 'දහය' }
+        ];
+
+        // --- STATE ---
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let score = 0;
+        let streak = 0;
+        let fcIndex = 0;
+        let quizQuestionNum = 1;
+        let currentQuizPhrase = null;
+        let quizAnswered = false;
+
+        // --- TEXT TO SPEECH (Romanian) ---
+        function speakRomanian(text, btnElement = null) {
+            if (!('speechSynthesis' in window)) {
+                showToast('Audio playback is not supported on this browser.');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'ro-RO';
+            utterance.rate = 0.88; // Slightly slower for learners
+
+            // Try to find a Romanian voice
+            const voices = window.speechSynthesis.getVoices();
+            const roVoice = voices.find(v => v.lang.startsWith('ro'));
+            if (roVoice) utterance.voice = roVoice;
+
+            if (btnElement) {
+                btnElement.classList.add('speaking');
+                utterance.onend = () => btnElement.classList.remove('speaking');
+                utterance.onerror = () => btnElement.classList.remove('speaking');
+            }
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden', 'translate-y-2', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2500);
+        }
+
+        // --- NAVIGATION ---
+        function switchSection(sectionId) {
+            ['phrasebook', 'practice', 'tips'].forEach(id => {
+                document.getElementById(`section-${id}`).classList.add('hidden');
+                const deskBtn = document.getElementById(`nav-${id}`);
+                const mobBtn = document.getElementById(`mnav-${id}`);
+                if (deskBtn) {
+                    deskBtn.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all text-stone-600 hover:text-stone-900';
+                }
+                if (mobBtn) {
+                    mobBtn.className = 'flex-1 py-1.5 px-2 rounded-lg text-xs font-bold text-stone-600 bg-stone-50 transition';
+                }
+            });
+
+            document.getElementById(`section-${sectionId}`).classList.remove('hidden');
+            const activeDesk = document.getElementById(`nav-${sectionId}`);
+            const activeMob = document.getElementById(`mnav-${sectionId}`);
+            if (activeDesk) {
+                activeDesk.className = 'px-4 py-1.5 rounded-lg text-sm font-semibold transition-all bg-white text-stone-900 shadow-sm';
+            }
+            if (activeMob) {
+                activeMob.className = 'flex-1 py-1.5 px-2 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 transition';
+            }
+
+            if (sectionId === 'practice') {
+                updateFlashcard();
+                if (!currentQuizPhrase) generateQuizQuestion();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- RENDER PHRASEBOOK ---
+        function renderCategoryTabs() {
+            const container = document.getElementById('category-tabs');
+            container.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat.id;
+                return `
+                    <button 
+                        onclick="selectCategory('${cat.id}')"
+                        class="shrink-0 flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold transition border ${
+                            isActive 
+                            ? 'bg-stone-900 text-white border-stone-900 shadow-sm' 
+                            : 'bg-white text-stone-700 border-stone-200 hover:border-amber-400 hover:bg-amber-50'
+                        }"
+                    >
+                        <span>${cat.icon}</span>
+                        <span>${cat.label}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCategory(catId) {
+            activeCategory = catId;
+            renderCategoryTabs();
+            renderPhrases();
+        }
+
+        function renderPhrases() {
+            const grid = document.getElementById('phrases-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countEl = document.getElementById('phrase-count');
+            const titleEl = document.getElementById('active-category-title');
+
+            const catObj = categories.find(c => c.id === activeCategory);
+            titleEl.textContent = searchQuery ? `Search results for "${searchQuery}"` : `${catObj.icon} ${catObj.label}`;
+
+            const filtered = phrases.filter(p => {
+                const matchCat = activeCategory === 'all' || p.category === activeCategory;
+                const q = searchQuery.toLowerCase();
+                const matchSearch = !q || 
+                    p.ro.toLowerCase().includes(q) || 
+                    p.en.toLowerCase().includes(q) || 
+                    p.si.toLowerCase().includes(q) || 
+                    p.siRom.toLowerCase().includes(q) ||
+                    p.phonetic.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            countEl.textContent = `${filtered.length} phrase${filtered.length !== 1 ? 's' : ''}`;
+
+            if (filtered.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="bg-white rounded-2xl border border-stone-200/90 p-5 shadow-xs hover:shadow-md hover:border-amber-300 transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <h3 class="text-xl font-extrabold text-stone-900 leading-snug">${p.ro}</h3>
+                            <button 
+                                onclick="speakRomanian('${p.ro.replace(/'/g, "\\'")}', this)"
+                                title="Listen in Romanian"
+                                class="shrink-0 w-10 h-10 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-700 flex items-center justify-center transition"
+                            >
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                                </svg>
+                            </button>
+                        </div>
+                        <span class="inline-block text-xs font-semibold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg mb-4">
+                            /${p.phonetic}/
+                        </span>
+                    </div>
+
+                    <div class="pt-3 border-t border-stone-100 space-y-1.5">
+                        <p class="text-base font-bold text-rose-900 sinhala-text">${p.si}</p>
+                        <p class="text-xs font-medium text-stone-500">(${p.siRom})</p>
+                        <p class="text-sm font-semibold text-stone-800 pt-1">${p.en}</p>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function renderNumbers() {
+            const grid = document.getElementById('numbers-grid');
+            grid.innerHTML = numbers.map(item => `
+                <button 
+                    onclick="speakRomanian('${item.ro}', this)"
+                    class="flex flex-col items-center p-3 rounded-2xl bg-stone-50 border border-stone-200 hover:bg-amber-50 hover:border-amber-300 transition text-center"
+                >
+                    <span class="text-2xl font-extrabold text-amber-600">${item.n}</span>
+                    <span class="text-sm font-bold text-stone-900">${item.ro}</span>
+                    <span class="text-xs text-stone-500 sinhala-text">${item.si}</span>
+                </button>
+            `).join('');
+        }
+
+        // --- SEARCH ---
+        const searchInput = document.getElementById('search-input');
+        const clearBtn = document.getElementById('clear-search');
+        searchInput.addEventListener('input', (e) => {
+            searchQuery = e.target.value.trim();
+            clearBtn.classList.toggle('hidden', !searchQuery);
+            switchSection('phrasebook');
+            renderPhrases();
+        });
+
+        function clearSearch() {
+            searchQuery = '';
+            searchInput.value = '';
+            clearBtn.classList.add('hidden');
+            renderPhrases();
+        }
+
+        // --- FLASHCARDS ---
+        function switchPracticeMode(mode) {
+            const fcView = document.getElementById('practice-flashcards');
+            const qzView = document.getElementById('practice-quiz');
+            const fcBtn = document.getElementById('btn-mode-flashcards');
+            const qzBtn = document.getElementById('btn-mode-quiz');
+
+            if (mode === 'flashcards') {
+                fcView.classList.remove('hidden');
+                qzView.classList.add('hidden');
+                fcBtn.className = 'px-5 py-2 rounded-lg text-sm font-bold bg-white text-stone-900 shadow-sm transition';
+                qzBtn.className = 'px-5 py-2 rounded-lg text-sm font-bold text-stone-600 hover:text-stone-900 transition';
+            } else {
+                fcView.classList.add('hidden');
+                qzView.classList.remove('hidden');
+                qzBtn.className = 'px-5 py-2 rounded-lg text-sm font-bold bg-white text-stone-900 shadow-sm transition';
+                fcBtn.className = 'px-5 py-2 rounded-lg text-sm font-bold text-stone-600 hover:text-stone-900 transition';
+                if (!currentQuizPhrase) generateQuizQuestion();
+            }
+        }
+
+        function updateFlashcard() {
+            const card = document.getElementById('flashcard-inner');
+            card.classList.remove('rotate-y-180');
+            const p = phrases[fcIndex];
+            const cat = categories.find(c => c.id === p.category);
+            setTimeout(() => {
+                document.getElementById('fc-category').textContent = cat ? `${cat.icon} ${cat.label}` : 'Phrase';
+                document.getElementById('fc-romanian').textContent = p.ro;
+                document.getElementById('fc-phonetic').textContent = `/${p.phonetic}/`;
+                document.getElementById('fc-sinhala').textContent = p.si;
+                document.getElementById('fc-romanized').textContent = `(${p.siRom})`;
+                document.getElementById('fc-english').textContent = p.en;
+                document.getElementById('fc-counter').textContent = `${fcIndex + 1} / ${phrases.length}`;
+            }, 100);
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard-inner').classList.toggle('rotate-y-180');
+        }
+
+        function nextFlashcard() {
+            fcIndex = (fcIndex + 1) % phrases.length;
+            updateFlashcard();
+        }
+
+        function prevFlashcard() {
+            fcIndex = (fcIndex - 1 + phrases.length) % phrases.length;
+            updateFlashcard();
+        }
+
+        function speakCurrentFlashcard() {
+            speakRomanian(phrases[fcIndex].ro);
+        }
+
+        // --- QUIZ ---
+        function generateQuizQuestion() {
+            quizAnswered = false;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('quiz-q-num').textContent = quizQuestionNum;
+
+            // Pick random target
+            currentQuizPhrase = phrases[Math.floor(Math.random() * phrases.length)];
+            document.getElementById('quiz-prompt').textContent = currentQuizPhrase.ro;
+
+            // Pick 3 random distractors
+            const distractors = phrases
+                .filter(p => p.id !== currentQuizPhrase.id)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 3);
+
+            const options = [currentQuizPhrase, ...distractors].sort(() => 0.5 - Math.random());
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = options.map(opt => `
+                <button 
+                    onclick="checkAnswer(${opt.id}, this)"
+                    class="quiz-opt-btn w-full text-left p-4 rounded-2xl border-2 border-stone-200 hover:border-amber-400 hover:bg-amber-50/50 transition flex flex-col gap-0.5"
+                >
+                    <span class="font-bold text-rose-900 sinhala-text text-sm sm:text-base">${opt.si}</span>
+                    <span class="text-xs sm:text-sm font-medium text-stone-600">${opt.en}</span>
+                </button>
+            `).join('');
+        }
+
+        function checkAnswer(selectedId, btnEl) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const isCorrect = selectedId === currentQuizPhrase.id;
+            const feedback = document.getElementById('quiz-feedback');
+            const feedbackText = document.getElementById('quiz-feedback-text');
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                score += 10;
+                streak += 1;
+                btnEl.classList.add('border-emerald-500', 'bg-emerald-50');
+                feedback.className = 'mt-6 p-4 rounded-2xl text-center bg-emerald-50 border border-emerald-200 text-emerald-900';
+                feedbackText.textContent = 'Foarte bine! (ඉතා හොඳයි!) +10 pts';
+            } else {
+                streak = 0;
+                btnEl.classList.add('border-rose-500', 'bg-rose-50');
+                feedback.className = 'mt-6 p-4 rounded-2xl text-center bg-rose-50 border border-rose-200 text-rose-900';
+                feedbackText.textContent = `Correct answer: "${currentQuizPhrase.si}" — ${currentQuizPhrase.en}`;
+            }
+
+            document.getElementById('header-score').textContent = score;
+            document.getElementById('quiz-streak').textContent = streak;
+            feedback.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            quizQuestionNum++;
+            generateQuizQuestion();
+        }
+
+        function speakQuizWord() {
+            if (currentQuizPhrase) speakRomanian(currentQuizPhrase.ro);
+        }
+
+        // --- INITIALIZE ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCategoryTabs();
+            renderPhrases();
+            renderNumbers();
+            // Preload speech synthesis voices
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+        });
+    </script>
+</body>
+</html>
